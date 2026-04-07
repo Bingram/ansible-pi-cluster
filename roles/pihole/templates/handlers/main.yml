@@ -1,0 +1,11 @@
+---
+- name: restart systemd-resolved
+  systemd:
+    name: systemd-resolved
+    state: restarted
+
+- name: restart pihole
+  community.docker.docker_compose:
+    project_src: /opt/pihole
+    build: false
+    restarted: true

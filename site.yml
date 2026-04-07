@@ -1,0 +1,19 @@
+---
+- name: Basic Setup for all nodes
+  hosts: all
+  become: true
+  roles:
+    - common
+
+- name: Setup Storage Controller
+  hosts: storage
+  become: true
+  roles:
+    - storage
+
+- name: Deploy Pi-hole and Load Balancer
+  hosts: workers, controller
+  become: true
+  roles:
+    - pihole
+    - loadbalancer
