@@ -1,4 +1,0 @@
-# General Host Settings
-ansible_python_interpreter: /usr/bin/python3
-virtual_ip: 192.168.1.50   # This is the DNS address for your router
-storage_node_ip: 192.168.1.13
