@@ -1,0 +1,5 @@
+# PiHole Configuration Variables
+pihole_fqdn: pihole.local
+pihole_install_url: https://install pi-hole.com/install
+pihole_web_user: pihole
+pihole_web_pass: pihole123  # Use vault for passwords in production

@@ -1,0 +1,7 @@
+- name: Setup storage logic (Example: ZFS or Simple Mount)
+  # Simple setup for standard Ext4
+  ansible.posix.mount:
+    name: /data
+    src: /dev/disk/by-label/STORAGE # Change to your partition label
+    fstype: ext4
+    state: mounted

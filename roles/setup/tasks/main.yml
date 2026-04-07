@@ -1,0 +1,9 @@
+- name: Update system and install basic tools
+  ansible.builtin.apt:
+    name:
+      - curl
+      - wget
+      - git
+      - net-tools
+      - vim
+    state: present

@@ -1,0 +1,19 @@
+---
+- hosts: all
+  gather_facts: yes
+  become: yes
+
+  roles:
+    - setup
+    - storage
+    - pihole
+    - lb
+
+  # Logic for specific groups
+  vars:
+    # Define roles to be enabled
+    enabled_roles:
+      - setup
+      - storage
+      - pihole
+      - lb

@@ -1,0 +1,14 @@
+- name: Install HAProxy
+  ansible.builtin.apt:
+    name: haproxy
+    state: present
+
+- name: Configure HAProxy for DNS
+  ansible.builtin.template:
+    src: haproxy.cfg
+    dest: /etc/haproxy/haproxy.cfg
+    mode: 644
+  notify: restart haproxy
+
+- name: Define backend for PiHole
+  # This template listens on eth0 and forwards to PiHole

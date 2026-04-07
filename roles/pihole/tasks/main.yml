@@ -1,0 +1,22 @@
+# Note: Official recommendation is to run the installer script directly, 
+# but we will configure the environment first.
+
+- name: Create pihole user and directories
+  ansible.builtin.user:
+    name: pi
+    home: /home/pi
+  ansible.builtin.directory:
+    path: /var/www/html
+    state: present
+
+- name: Install PiHole (Official method)
+  community.general.get_url:
+    url: https://install pi-hole.com/install
+    dest: /tmp/pihole-install.sh
+    owner: root
+    mode: '0755'
+  command: /tmp/pihole-install.sh --nocheck
+  when: pihole_install_url is defined
+  # Warning: Official installer requires a DB (MariaDB). 
+  # If this is a cluster, you must setup a SQL backend (MySQL/MariaDB) 
+  # and run the installer on the specific node.
